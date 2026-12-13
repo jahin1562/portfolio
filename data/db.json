@@ -1,0 +1,145 @@
+{
+  "profile": {
+    "name": "Hasin Anjum Jahin",
+    "tagline": "Web Developer • Video Editor • Graphic Designer • Digital Marketer",
+    "bio": "Passionate Web Developer, Video Editor & Graphic Designer with 5+ years of experience building modern digital products, interactive web experiences, and high-converting creative media.",
+    "photo": "assets/img/me.png",
+    "email": "hasinanjumjahin@gmail.com",
+    "phone": "+880 1700-000000",
+    "location": "Dhaka, Bangladesh",
+    "socials": {
+      "facebook": "https://www.facebook.com/hasinanjumjahin",
+      "linkedin": "https://www.linkedin.com/in/hasinanjumjahin",
+      "github": "https://github.com/hasinanjumjahin",
+      "fiverr": "https://www.fiverr.com/hasinanjumjahin",
+      "youtube": "https://www.youtube.com/@hasinanjumjahin"
+    }
+  },
+  "about": {
+    "headline": "Turning Bold Ideas Into High-Impact Digital Experiences",
+    "story": "I am Hasin Anjum Jahin, a multidisciplinary creative technologist and Mathematics student at Govt. Bangla College. Over the past 5+ years, I have helped brands, agencies, and startups scale through custom web development, conversion-driven video production, and cohesive brand identity systems.",
+    "education": [
+      { "id": "edu-1", "degree": "B.Sc. (Honours) in Mathematics", "institution": "Govt. Bangla College, Dhaka", "year": "2022 - Present" },
+      { "id": "edu-2", "degree": "Higher Secondary Certificate (Science)", "institution": "Dhaka Board", "year": "2020 - 2021" }
+    ],
+    "certificates": [
+      { "id": "cert-1", "title": "Full-Stack Web Development & Modern JavaScript", "issuer": "Interactive Cares / Programming Hero", "year": "2024", "image": "assets/img/cert1.png" },
+      { "id": "cert-2", "title": "Digital Marketing & Meta Ads Mastery", "issuer": "10 Minute School", "year": "2023", "image": "assets/img/cert2.png" },
+      { "id": "cert-3", "title": "Adobe Premiere Pro & Motion Graphics", "issuer": "Creative IT Institute", "year": "2022", "image": "assets/img/cert3.png" }
+    ],
+    "gallery": [
+      { "id": "gal-1", "caption": "MABC Club Tech Event & Presentation", "image": "assets/img/clintwork/mabc1.png" },
+      { "id": "gal-2", "caption": "Creative Direction at Zynex-IT", "image": "assets/img/clintwork/workgd5.png" }
+    ]
+  },
+  "cv": {
+    "summary": "Results-oriented Web Developer, Video Editor, and Creative Director with 5+ years of proven experience delivering 150+ projects across e-commerce, digital agencies, and international Fiverr clients.",
+    "experience": [
+      { "id": "exp-1", "role": "Head of Marketing & Creative Director", "company": "Zynex-IT", "period": "2023 - Present", "details": "Led brand identity systems, promotional video ad production, and Meta performance campaigns for e-commerce clients." },
+      { "id": "exp-2", "role": "Freelance Web Developer & Video Editor", "company": "Fiverr & International Clients", "period": "2020 - Present", "details": "Completed 100+ 5-star orders for clients across the USA, UK, and Bangladesh." }
+    ],
+    "cvPdfUrl": "assets/Hasin_Anjum_Jahin_CV.pdf"
+  },
+  "research": [
+    {
+      "id": "res-1",
+      "title": "Mathematical Modeling of E-Commerce Conversion Funnels & Ad Spend Optimization",
+      "category": "Applied Mathematics & Data Analytics",
+      "date": "2025",
+      "abstract": "An analytical study applying probability distributions and regression modeling to reduce Cost Per Result (CPR) in digital ad campaigns.",
+      "link": "#"
+    },
+    {
+      "id": "res-2",
+      "title": "Algorithmic Optimization in Interactive Web Interfaces",
+      "category": "Computer Science & Mathematics",
+      "date": "2024",
+      "abstract": "Exploring DOM rendering performance, lazy-loading heuristics, and lightweight state management for low-bandwidth mobile users.",
+      "link": "#"
+    }
+  ],
+  "brands": [
+    { "id": "br-1", "name": "Bizzblaze", "category": "Digital Agency", "logo": "assets/img/c6.png", "url": "https://bizzblaze.com/" },
+    { "id": "br-2", "name": "Keyframe", "category": "Creative Media Agency", "logo": "assets/img/c9.png", "url": "https://www.facebook.com/keyframe.ae" },
+    { "id": "br-3", "name": "Gonokantho News", "category": "National News Media", "logo": "assets/img/c2.png", "url": "https://www.gonokantho.com" },
+    { "id": "br-4", "name": "Raw Fashion World", "category": "Clothing & Apparel", "logo": "assets/img/c3.png", "url": "https://www.facebook.com/rawfashionbdofficial" },
+    { "id": "br-5", "name": "Zynex-IT", "category": "Digital Agency", "logo": "assets/img/zynexit.png", "url": "https://www.facebook.com/zynexitt" },
+    { "id": "br-6", "name": "Durlov Bazar", "category": "Grocery Store", "logo": "assets/img/durlov.png", "url": "https://www.facebook.com/durlovbazar" },
+    { "id": "br-7", "name": "Sheefars", "category": "E-Commerce & Retail", "logo": "assets/img/c5.png", "url": "https://www.facebook.com/sheefars" },
+    { "id": "br-8", "name": "London Fighters CC", "category": "Sports Club", "logo": "assets/img/c10.png", "url": "https://www.facebook.com/LondonFightersCC" },
+    { "id": "br-9", "name": "Helpfor Deprived", "category": "Non-Profit Foundation", "logo": "assets/img/c7.png", "url": "https://helpfordeprived.com/" },
+    { "id": "br-10", "name": "Best Quality Plumbing", "category": "Plumbing Service", "logo": "assets/img/c11.png", "url": "https://thebestqualityplumbing.com/" },
+    { "id": "br-11", "name": "Da Power Electric", "category": "Electric Service", "logo": "assets/img/c12.png", "url": "https://dapowerelectric.com" },
+    { "id": "br-12", "name": "Aqua Dry Restoration", "category": "Restoration Services", "logo": "assets/img/c13.png", "url": "https://instagram.com/aquadrynj" },
+    { "id": "br-13", "name": "NWI Pressure Washing", "category": "Cleaning Service", "logo": "assets/img/c14.png", "url": "https://nwipressurewashing.com" },
+    { "id": "br-14", "name": "Blast Off Sewer & Drain", "category": "Cleaning Service", "logo": "assets/img/c15.png", "url": "https://www.blastoffsewerservice.com" },
+    { "id": "br-15", "name": "Unique HomeCare Options", "category": "In-Home Service", "logo": "assets/img/c16.png", "url": "https://www.uniquehomecareoptions.com/" },
+    { "id": "br-16", "name": "WTR Restoration", "category": "Local Service", "logo": "assets/img/c17.png", "url": "https://wtrrestoration.com/" },
+    { "id": "br-17", "name": "DNA Duct Cleaning", "category": "Air Conditioning Service", "logo": "assets/img/c18.png", "url": "https://dnaduct.com/" },
+    { "id": "br-18", "name": "Water Resto USA", "category": "Air Conditioning Service", "logo": "assets/img/c19.png", "url": "https://waterrestousa.com/" },
+    { "id": "br-19", "name": "Robi Leather", "category": "Leather Goods & Fashion", "logo": "assets/img/c4.png", "url": "https://www.facebook.com/robileather" },
+    { "id": "br-20", "name": "Prime Bazar", "category": "E-Commerce Platform", "logo": "assets/img/c8.png", "url": "https://primeebazar.com/" }
+  ],
+  "skills": [
+    { "id": "sk-1", "name": "Web Development", "level": 95, "icon": "fa-code", "color": "indigo" },
+    { "id": "sk-2", "name": "UI/UX & Graphic Design", "level": 90, "icon": "fa-palette", "color": "purple" },
+    { "id": "sk-3", "name": "Video Production & Editing", "level": 88, "icon": "fa-video", "color": "pink" },
+    { "id": "sk-4", "name": "Digital Marketing & SEO", "level": 85, "icon": "fa-chart-line", "color": "cyan" }
+  ],
+  "items": [
+    {
+      "id": "work-0",
+      "type": "work",
+      "category": "web-development",
+      "title": "Math Association of Bangla College (MABC Club)",
+      "company": "Bangla College",
+      "image": "assets/img/clintwork/mabc1.png",
+      "gallery": [
+        "assets/img/clintwork/mabc1.png",
+        "assets/img/clintwork/mabc2.png",
+        "assets/img/clintwork/mabc3.png",
+        "assets/img/clintwork/mabc4.png",
+        "assets/img/clintwork/mabc5.png",
+        "assets/img/clintwork/mabc6.png"
+      ],
+      "video": "",
+      "link": "#",
+      "description": "Official interactive web platform built for the Math Association of Bangla College (MABC Club) under the Department of Mathematics. The platform is currently in the testing phase and not yet live to the public; it is planned for official public deployment in the near future.",
+      "featured": true
+    },
+    { "id": "work-1", "type": "work", "category": "web-development", "title": "Primebazar E-Commerce Platform", "company": "Primebazar", "image": "assets/img/clintwork/work1.png", "gallery": ["assets/img/clintwork/work1.png"], "video": "", "link": "https://primeebazar.com/", "description": "Dynamic e-commerce website built with WordPress and WooCommerce featuring responsive UI, product catalog, and streamlined checkout.", "featured": true },
+    { "id": "work-2", "type": "work", "category": "web-development", "title": "Durlovbazar E-Commerce Platform", "company": "Durlovbazar", "image": "assets/img/clintwork/work2.png", "gallery": ["assets/img/clintwork/work2.png"], "video": "", "link": "https://durlovbazar.com/", "description": "Full-featured online e-commerce marketplace developed with WordPress and WooCommerce, including order tracking, secure checkout, and responsive design.", "featured": true },
+    { "id": "work-3", "type": "work", "category": "web-development", "title": "Gyankunjo Academy Management & POS", "company": "Gyankunjo Academy", "image": "assets/img/clintwork/work3.jpg", "gallery": ["assets/img/clintwork/work3.jpg"], "video": "", "link": "#", "description": "Full-featured coaching management web application built with Laravel, featuring POS fee billing, student management, and attendance tracking.", "featured": true },
+    { "id": "work-4", "type": "work", "category": "web-development", "title": "London Fighters CC Official Website", "company": "London Fighters CC", "image": "assets/img/clintwork/work4.jpg", "gallery": ["assets/img/clintwork/work4.jpg"], "video": "", "link": "https://www.facebook.com/LondonFightersCC", "description": "Built a fully responsive sports team website using vanilla HTML, CSS, and modern JavaScript with match fixtures, team directory, and smooth UI animations.", "featured": true },
+    { "id": "work-5", "type": "work", "category": "web-development", "title": "Helpfor Deprived Foundation Portal", "company": "Helpfor Deprived", "image": "assets/img/clintwork/work5.png", "gallery": ["assets/img/clintwork/work5.png"], "video": "", "link": "https://helpfordeprived.com/", "description": "Developed a responsive non-profit foundation website using WordPress featuring donation collection workflows, campaign showcases, and volunteer registration.", "featured": true },
+    { "id": "work-11", "type": "work", "category": "graphic-design", "title": "Primebazar Brand Identity & Logo Design", "company": "Primebazar", "image": "assets/img/clintwork/workgd1.png", "gallery": ["assets/img/clintwork/workgd1.png"], "video": "", "link": "https://www.facebook.com/pbazarbd", "description": "Crafted a modern visual identity and vector brand logo for Primebazar using Adobe Illustrator, including color palettes and scalable brand assets.", "featured": true },
+    { "id": "work-12", "type": "work", "category": "graphic-design", "title": "Raw Fashion World Visual Identity & Logo", "company": "Raw Fashion World", "image": "assets/img/clintwork/workgd2.png", "gallery": ["assets/img/clintwork/workgd2.png"], "video": "", "link": "https://www.facebook.com/rawfashionbdofficial", "description": "Directed the creative brand identity and vector logo design for Raw Fashion World, crafted by agency designer Sakib under my art direction.", "featured": true },
+    { "id": "work-13", "type": "work", "category": "graphic-design", "title": "Sheefars Brand Logo Design", "company": "Sheefars", "image": "assets/img/clintwork/workgd3.png", "gallery": ["assets/img/clintwork/workgd3.png"], "video": "", "link": "https://www.facebook.com/sheefars", "description": "Designed the bespoke brand identity and premium vector logo for Sheefars, featuring modern aesthetics and scalable typography assets.", "featured": true },
+    { "id": "work-14", "type": "work", "category": "graphic-design", "title": "Robi Leather Visual Identity & Brand Logo", "company": "Robi Leather", "image": "assets/img/clintwork/workgd4.png", "gallery": ["assets/img/clintwork/workgd4.png"], "video": "", "link": "https://www.facebook.com/robileather", "description": "Directed the creative brand identity and vector logo design for Robi Leather, crafted by agency designer Sakib under my art direction.", "featured": true },
+    { "id": "work-15", "type": "work", "category": "graphic-design", "title": "Zynex IT Agency Brand Identity & Logo", "company": "Zynex IT", "image": "assets/img/clintwork/workgd5.png", "gallery": ["assets/img/clintwork/workgd5.png"], "video": "", "link": "https://www.facebook.com/zynexitt/", "description": "Crafted a modern tech-focused visual identity and vector brand logo for Zynex IT digital agency, featuring clean geometry and versatile digital branding assets.", "featured": true },
+    { "id": "work-21", "type": "work", "category": "video-editing", "title": "Robi Leather Promotional Ad Video", "company": "Robi Leather (via Zynex-IT)", "image": "assets/img/clintwork/thmb1.png", "gallery": ["assets/img/clintwork/thmb1.png"], "video": "https://www.facebook.com/robileather/videos/1299428967717010/", "link": "https://www.facebook.com/robileather/videos/1299428967717010/", "description": "Directed and produced a high-converting promotional ad video featuring model Ariyan Rashid for Robi Leather during my tenure as Head of Marketing at Zynex-IT.", "featured": true },
+    { "id": "work-22", "type": "work", "category": "video-editing", "title": "Sheefars Marketing Reels Video", "company": "Sheefars", "image": "assets/img/clintwork/thmb2.png", "gallery": ["assets/img/clintwork/thmb2.png"], "video": "https://www.facebook.com/reel/441593198981759", "link": "https://www.facebook.com/reel/441593198981759", "description": "Directed and produced a high-converting 9:16 vertical promotional ad reel featuring model Zidan for Sheefars during my tenure as Head of Marketing at Zynex-IT.", "featured": true },
+    { "id": "work-31", "type": "work", "category": "digital-marketing", "title": "E-Commerce Ad Campaign", "company": "Prime Bazar", "image": "assets/img/clintwork/workdm1.jpg", "gallery": ["assets/img/clintwork/workdm1.jpg"], "video": "", "link": "https://primeebazar.com/", "description": "Planned and executed an end-to-end performance marketing campaign for Prime Bazar, generating 390+ website purchases at $0.60 CPR with a 42% reduction in ad spend cost.", "featured": true },
+    { "id": "demo-1", "type": "demo", "category": "web-development", "title": "Modern SaaS & Agency Landing Page", "company": "Service Demo", "image": "assets/img/clintwork/work1.png", "gallery": ["assets/img/clintwork/work1.png"], "video": "", "link": "#", "description": "Ultra-fast responsive glassmorphism web application demo with interactive animations and conversion-focused UI.", "featured": true },
+    { "id": "demo-2", "type": "demo", "category": "video-editing", "title": "High-Retention Social Reels & Motion Edit", "company": "Service Demo", "image": "assets/img/clintwork/thmb2.png", "gallery": ["assets/img/clintwork/thmb2.png"], "video": "", "link": "#", "description": "Dynamic pacing, sound design, captions, and visual hooks engineered for maximum watch time on Reels, Shorts, and TikTok.", "featured": true }
+  ],
+  "reviews": [
+    { "id": "rev-1", "name": "Robi Leather Official", "role": "Founder & CEO", "country": "Bangladesh", "rating": 5, "platform": "Direct Client", "badgeColor": "purple", "initials": "RL", "review": "Outstanding work on our e-commerce platform and visuals. Fast delivery, extreme attention to detail, and top-tier support!", "featured": true },
+    { "id": "rev-2", "name": "Sheefars Creative Team", "role": "Marketing Director", "country": "Bangladesh", "rating": 5, "platform": "Facebook Business", "badgeColor": "indigo", "initials": "SF", "review": "The promotional video edits and social creative campaigns significantly scaled our conversion rate. Highly recommended professional!", "featured": true },
+    { "id": "rev-3", "name": "Jonopoth News Media", "role": "Chief Editor", "country": "Bangladesh", "rating": 5, "platform": "Verified Partner", "badgeColor": "cyan", "initials": "JN", "review": "Built a reliable, super-fast news portal with smooth user experience. Communication and technical skills are fantastic.", "featured": true },
+    { "id": "rev-4", "name": "David Reynolds", "role": "E-commerce Founder", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "DR", "review": "Jahin delivered our promo video and motion graphics ahead of schedule. Truly a 5-star professional!", "featured": true },
+    { "id": "rev-5", "name": "Nafiz Howladar", "role": "Web Developer", "country": "Bangladesh", "rating": 5, "platform": "Direct Client", "badgeColor": "purple", "initials": "NH", "review": "Jahin is a highly skilled and professional web developer. He understands complex requirements quickly, writes clean code, and makes the entire workflow super easy.", "featured": true },
+    { "id": "rev-6", "name": "yliriano24", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "YL", "review": "Great work. I love the video", "featured": true },
+    { "id": "rev-7", "name": "noahfry1111", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "NF", "review": "Did everything I asked", "featured": true },
+    { "id": "rev-8", "name": "josephapice", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "JA", "review": "Great work highly recommended. Thank you so much.", "featured": true },
+    { "id": "rev-9", "name": "adjusterben", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "AB", "review": "All good.", "featured": false },
+    { "id": "rev-10", "name": "amarisbaumgard", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "AB", "review": "thank you !", "featured": false },
+    { "id": "rev-11", "name": "ussempro", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "US", "review": "cool video", "featured": false },
+    { "id": "rev-12", "name": "corihunter", "role": "Repeat Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "CH", "review": "Very happy with the videos provided. He works efficiently and is very responsive. Easy to work with. Will definitely use his services again.", "featured": true },
+    { "id": "rev-13", "name": "corihunter", "role": "Repeat Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "CH", "review": "He is professional and courteous. Very quick to respond and efficient with editing. Easy to work with and does an excellent job. Highly recommend!", "featured": true },
+    { "id": "rev-14", "name": "corihunter", "role": "Repeat Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "CH", "review": "Hasinanjumjahin is very responsive and easy to work with. I would work with him again on other animated video projects.", "featured": true },
+    { "id": "rev-15", "name": "kashaddiahall", "role": "Client", "country": "United States", "rating": 5, "platform": "Fiverr Order", "badgeColor": "emerald", "initials": "KH", "review": "Excellent job", "featured": false }
+  ],
+  "messages": [],
+  "challengePlayers": []
+}

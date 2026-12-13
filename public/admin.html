@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Hasin Anjum Jahin Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="min-h-screen bg-[#07090e] text-slate-100">
+  <div id="admin-login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 border border-slate-800 space-y-6 shadow-2xl">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-shield-halved"></i></div>
+        <h1 class="text-2xl font-extrabold text-white">Admin Control Panel</h1>
+        <p class="text-xs text-slate-400">Sign in to manage projects, brands, about, CV, research & messages</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div><label class="block text-xs font-bold text-slate-300 mb-1.5">Username</label><input type="text" id="login-username" required autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:border-indigo-500 outline-none" /></div>
+        <div><label class="block text-xs font-bold text-slate-300 mb-1.5">Password</label><input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:border-indigo-500 outline-none" /></div>
+        <p id="login-error" class="hidden text-xs text-rose-400 font-semibold"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all">Sign In</button>
+      </form>
+      <div class="text-center pt-2"><a href="index.html" class="text-xs text-slate-400 hover:text-indigo-400">← Back to Portfolio Website</a></div>
+    </div>
+  </div>
+  <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col">
+    <header class="glass-nav sticky top-0 z-40 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-white">J</span><div><h1 class="font-extrabold text-white text-base">Jahin Portfolio CMS</h1><p class="text-[11px] text-emerald-400">Connected to Node.js API</p></div></div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="saveAllChanges()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"><i class="fa-solid fa-floppy-disk mr-1.5"></i> Save All Changes</button>
+        <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Live Site</a>
+        <button onclick="adminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-950/80 border border-rose-800/60 text-rose-300 text-xs font-bold">Logout</button>
+      </div>
+    </header>
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+        <button onclick="switchAdminTab('projects')" class="admin-tab-btn px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold" data-tab="projects">Projects & Demos</button>
+        <button onclick="switchAdminTab('brands')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="brands">Partner Brands</button>
+        <button onclick="switchAdminTab('reviews')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="reviews">Reviews</button>
+        <button onclick="switchAdminTab('about')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="about">About & Certificates</button>
+        <button onclick="switchAdminTab('cv')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="cv">CV & Socials</button>
+        <button onclick="switchAdminTab('research')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="research">Research</button>
+        <button onclick="switchAdminTab('messages')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="messages">Messages <span id="msg-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-indigo-500 text-white text-[10px]">0</span></button>
+        <button onclick="switchAdminTab('players')" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold" data-tab="players">Challenge Players <span id="ply-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px]">0</span></button>
+      </div>
+      <div id="tab-projects" class="admin-tab-panel space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Add / Edit Project or Demo</h2>
+          <input type="hidden" id="proj-edit-id" />
+          <div class="grid sm:grid-cols-3 gap-4">
+            <select id="proj-type" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"><option value="work">Client Work</option><option value="demo">Service Demo</option></select>
+            <select id="proj-category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"><option value="web-development">Web Development</option><option value="graphic-design">Graphic Design</option><option value="video-editing">Video Editing</option><option value="digital-marketing">Digital Marketing</option></select>
+            <input id="proj-company" placeholder="Client / Company Name" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="proj-title" placeholder="Project Title *" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="proj-image" placeholder="Thumbnail Image Path (assets/img/clintwork/work1.png)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="proj-video" placeholder="Video URL (optional)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="proj-link" placeholder="Live Project URL" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <textarea id="proj-desc" rows="2" placeholder="Project Description" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+          <div class="flex gap-2">
+            <button onclick="saveProjectItem()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Save Project Item</button>
+            <button onclick="resetProjectForm()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Clear</button>
+          </div>
+        </div>
+        <div id="admin-projects-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div id="tab-brands" class="admin-tab-panel hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Add Partner Brand</h2>
+          <div class="grid sm:grid-cols-4 gap-3">
+            <input id="brand-name" placeholder="Brand Name *" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="brand-cat" placeholder="Category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="brand-logo" placeholder="Logo Path" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="brand-url" placeholder="Website URL" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <button onclick="addBrandItem()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Add Brand</button>
+        </div>
+        <div id="admin-brands-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+      <div id="tab-reviews" class="admin-tab-panel hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Add Client Review</h2>
+          <div class="grid sm:grid-cols-4 gap-3">
+            <input id="rev-name" placeholder="Client Name *" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="rev-role" placeholder="Role" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="rev-country" placeholder="Country" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="rev-platform" placeholder="Platform" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <textarea id="rev-text" rows="2" placeholder="Review text *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+          <button onclick="addReviewItem()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Add Review</button>
+        </div>
+        <div id="admin-reviews-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div id="tab-about" class="admin-tab-panel hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Edit About Page Content</h2>
+          <input id="edit-about-headline" placeholder="Headline" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          <textarea id="edit-about-story" rows="3" placeholder="Bio / Story" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+          <button onclick="updateAboutFields()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Update About Text</button>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h3 class="font-bold text-white text-sm">Add Certificate</h3>
+          <div class="grid sm:grid-cols-4 gap-3">
+            <input id="cert-title" placeholder="Certificate Title *" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="cert-issuer" placeholder="Issuer" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="cert-year" placeholder="Year" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="cert-img" placeholder="Image path" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <button onclick="addCertificateItem()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Add Certificate</button>
+          <div id="admin-certs-list" class="grid sm:grid-cols-3 gap-4 pt-2"></div>
+        </div>
+      </div>
+      <div id="tab-cv" class="admin-tab-panel hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Profile, CV Summary & Social Links</h2>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input id="edit-prof-name" placeholder="Full Name" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="edit-prof-email" placeholder="Contact Email" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="edit-prof-phone" placeholder="Phone Number" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <textarea id="edit-cv-summary" rows="3" placeholder="CV Summary" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input id="soc-facebook" placeholder="Facebook URL" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="soc-linkedin" placeholder="LinkedIn URL" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="soc-github" placeholder="GitHub URL" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <button onclick="updateProfileAndCV()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Apply Profile & CV</button>
+        </div>
+      </div>
+      <div id="tab-research" class="admin-tab-panel hidden space-y-6">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <h2 class="font-bold text-white text-base">Add Research Paper</h2>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input id="res-title" placeholder="Paper Title *" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="res-cat" placeholder="Category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+            <input id="res-date" placeholder="Year / Date" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" />
+          </div>
+          <textarea id="res-abstract" rows="2" placeholder="Abstract" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white"></textarea>
+          <button onclick="addResearchItem()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">Add Research</button>
+        </div>
+        <div id="admin-research-list" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+      <div id="tab-messages" class="admin-tab-panel hidden space-y-4">
+        <h2 class="font-bold text-white text-lg">Incoming Contact Messages</h2>
+        <div id="admin-messages-list" class="space-y-4"></div>
+      </div>
+      <div id="tab-players" class="admin-tab-panel hidden space-y-4">
+        <h2 class="font-bold text-white text-lg">Challenge Game Players (Name, Phone & Email)</h2>
+        <div id="admin-players-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <script>
+    let adminToken = localStorage.getItem('jahin_admin_token') || '', dbState = null;
+    function notify(msg) { const box = document.getElementById('toast-container'), el = document.createElement('div'); el.className = 'glass-card px-4 py-3 rounded-xl border border-emerald-500/40 text-white text-xs font-bold shadow-xl'; el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 3500); }
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim(), password = document.getElementById('login-password').value.trim(), errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+      const data = await res.json();
+      if (data.success) { adminToken = data.token; localStorage.setItem('jahin_admin_token', adminToken); loadAdminDashboard(); }
+      else { errEl.textContent = data.message || 'Invalid credentials'; errEl.classList.remove('hidden'); }
+    }
+    function adminLogout() { localStorage.removeItem('jahin_admin_token'); location.reload(); }
+    async function loadAdminDashboard() {
+      if (!adminToken) return;
+      const res = await fetch('/api/admin/all', { headers: { 'Authorization': 'Bearer ' + adminToken } });
+      if (!res.ok) return adminLogout();
+      dbState = (await res.json()).data;
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      renderAdminPanels();
+    }
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => { b.classList.remove('bg-indigo-600', 'text-white'); b.classList.add('bg-slate-900', 'text-slate-300'); });
+      const active = document.querySelector(`.admin-tab-btn[data-tab="${tab}"]`);
+      if (active) { active.classList.add('bg-indigo-600', 'text-white'); active.classList.remove('bg-slate-900', 'text-slate-300'); }
+    }
+    function renderAdminPanels() {
+      if (!dbState) return;
+      document.getElementById('admin-projects-list').innerHTML = (dbState.items || []).map((item, idx) => `<div class="glass-card p-4 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-3"><div><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-950 text-indigo-300">${item.type} • ${item.category}</span><h3 class="font-bold text-white text-sm mt-2">${item.title}</h3><p class="text-xs text-slate-400">${item.company}</p></div><div class="flex gap-2 pt-2 border-t border-slate-800"><button onclick="editProjectItem(${idx})" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-xs font-bold text-white">Edit</button><button onclick="deleteArrayItem('items', ${idx})" class="px-3 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-600 text-rose-200 text-xs font-bold"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
+      document.getElementById('admin-brands-list').innerHTML = (dbState.brands || []).map((b, idx) => `<div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-center justify-between gap-2"><div class="truncate"><h4 class="font-bold text-white text-xs truncate">${b.name}</h4><p class="text-[11px] text-slate-400 truncate">${b.category}</p></div><button onclick="deleteArrayItem('brands', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-600 text-rose-200 text-xs font-bold"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+      document.getElementById('admin-reviews-list').innerHTML = (dbState.reviews || []).map((r, idx) => `<div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-2"><div class="flex justify-between items-center"><strong class="text-white text-xs">${r.name}</strong><button onclick="deleteArrayItem('reviews', ${idx})" class="px-2 py-1 rounded bg-rose-950 hover:bg-rose-600 text-rose-200 text-xs"><i class="fa-solid fa-trash"></i></button></div><p class="text-slate-300 text-xs italic">"${r.review}"</p></div>`).join('');
+      if (dbState.about) {
+        document.getElementById('edit-about-headline').value = dbState.about.headline || '';
+        document.getElementById('edit-about-story').value = dbState.about.story || '';
+        document.getElementById('admin-certs-list').innerHTML = (dbState.about.certificates || []).map((c, idx) => `<div class="glass-card p-3 rounded-xl border border-slate-800 flex items-center justify-between gap-2"><span class="text-xs font-bold text-white truncate">${c.title}</span><button onclick="deleteCertItem(${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-200 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+      }
+      if (dbState.profile) {
+        document.getElementById('edit-prof-name').value = dbState.profile.name || '';
+        document.getElementById('edit-prof-email').value = dbState.profile.email || '';
+        document.getElementById('edit-prof-phone').value = dbState.profile.phone || '';
+        if (dbState.profile.socials) {
+          document.getElementById('soc-facebook').value = dbState.profile.socials.facebook || '';
+          document.getElementById('soc-linkedin').value = dbState.profile.socials.linkedin || '';
+          document.getElementById('soc-github').value = dbState.profile.socials.github || '';
+        }
+      }
+      if (dbState.cv) document.getElementById('edit-cv-summary').value = dbState.cv.summary || '';
+      document.getElementById('admin-research-list').innerHTML = (dbState.research || []).map((r, idx) => `<div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-start justify-between gap-3"><div><h4 class="font-bold text-white text-sm">${r.title}</h4><p class="text-xs text-slate-400 mt-1">${r.category} • ${r.date}</p></div><button onclick="deleteArrayItem('research', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950 text-rose-200 text-xs"><i class="fa-solid fa-trash"></i></button></div>`).join('');
+      const msgs = dbState.messages || []; document.getElementById('msg-badge').textContent = msgs.length;
+      document.getElementById('admin-messages-list').innerHTML = msgs.length ? msgs.map((m, idx) => `<div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><strong class="text-white text-sm">${m.name}</strong> <span class="text-xs text-indigo-400 ml-2">${m.email}</span></div><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-400">${m.status}</span><button onclick="deleteArrayItem('messages', ${idx})" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-200 text-xs"><i class="fa-solid fa-trash"></i></button></div></div><p class="text-xs text-slate-300 bg-slate-900/70 p-3 rounded-xl">${m.message}</p><div class="flex gap-2"><input id="reply-input-${m.id}" placeholder="Type reply..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white" /><button onclick="sendMessageReply('${m.id}', '${m.email}', '${m.name}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Send Reply</button></div></div>`).join('') : '<p class="text-slate-500 text-sm">No contact messages yet.</p>';
+      const players = dbState.challengePlayers || []; document.getElementById('ply-badge').textContent = players.length;
+      document.getElementById('admin-players-list').innerHTML = players.length ? players.map((p, idx) => `<div class="glass-card p-4 rounded-2xl border border-slate-800 space-y-1.5"><div class="flex justify-between items-center"><strong class="text-white text-sm">${p.name}</strong><button onclick="deleteArrayItem('challengePlayers', ${idx})" class="px-2 py-1 rounded bg-rose-950 text-rose-200 text-xs"><i class="fa-solid fa-trash"></i></button></div><p class="text-xs text-indigo-400"><i class="fa-solid fa-phone mr-1"></i> ${p.phone}</p><p class="text-xs text-slate-300"><i class="fa-solid fa-envelope mr-1"></i> ${p.email}</p><p class="text-[11px] text-emerald-400 font-bold pt-1">Score: ${p.score} pts • ${p.timeTaken}</p></div>`).join('') : '<p class="text-slate-500 text-sm">No challenge players recorded yet.</p>';
+    }
+    function editProjectItem(idx) {
+      const item = dbState.items[idx];
+      document.getElementById('proj-edit-id').value = idx; document.getElementById('proj-type').value = item.type || 'work'; document.getElementById('proj-category').value = item.category || 'web-development';
+      document.getElementById('proj-company').value = item.company || ''; document.getElementById('proj-title').value = item.title || ''; document.getElementById('proj-image').value = item.image || '';
+      document.getElementById('proj-video').value = item.video || ''; document.getElementById('proj-link').value = item.link || ''; document.getElementById('proj-desc').value = item.description || '';
+    }
+    function resetProjectForm() { document.getElementById('proj-edit-id').value = ''; ['proj-company', 'proj-title', 'proj-image', 'proj-video', 'proj-link', 'proj-desc'].forEach(id => document.getElementById(id).value = ''); }
+    function saveProjectItem() {
+      const title = document.getElementById('proj-title').value.trim(); if (!title) return notify('Title is required');
+      const editIdx = document.getElementById('proj-edit-id').value, img = document.getElementById('proj-image').value.trim() || 'assets/img/clintwork/work1.png';
+      const obj = { id: editIdx !== '' ? dbState.items[editIdx].id : 'item-' + Date.now(), type: document.getElementById('proj-type').value, category: document.getElementById('proj-category').value, company: document.getElementById('proj-company').value.trim() || 'Client Project', title, image: img, gallery: [img], video: document.getElementById('proj-video').value.trim(), link: document.getElementById('proj-link').value.trim() || '#', description: document.getElementById('proj-desc').value.trim(), featured: true };
+      if (editIdx !== '') dbState.items[Number(editIdx)] = obj; else dbState.items.unshift(obj);
+      resetProjectForm(); renderAdminPanels(); saveAllChanges();
+    }
+    function addBrandItem() { const name = document.getElementById('brand-name').value.trim(); if (!name) return; dbState.brands.push({ id: 'br-' + Date.now(), name, category: document.getElementById('brand-cat').value.trim() || 'Partner', logo: document.getElementById('brand-logo').value.trim() || 'assets/img/c6.png', url: document.getElementById('brand-url').value.trim() || '#' }); ['brand-name', 'brand-cat', 'brand-logo', 'brand-url'].forEach(id => document.getElementById(id).value = ''); renderAdminPanels(); saveAllChanges(); }
+    function addReviewItem() { const name = document.getElementById('rev-name').value.trim(), review = document.getElementById('rev-text').value.trim(); if (!name || !review) return; dbState.reviews.unshift({ id: 'rev-' + Date.now(), name, role: document.getElementById('rev-role').value.trim() || 'Client', country: document.getElementById('rev-country').value.trim() || 'Global', rating: 5, platform: document.getElementById('rev-platform').value.trim() || 'Direct Client', badgeColor: 'indigo', initials: name.slice(0, 2).toUpperCase(), review, featured: true }); ['rev-name', 'rev-role', 'rev-country', 'rev-platform', 'rev-text'].forEach(id => document.getElementById(id).value = ''); renderAdminPanels(); saveAllChanges(); }
+    function updateAboutFields() { dbState.about.headline = document.getElementById('edit-about-headline').value; dbState.about.story = document.getElementById('edit-about-story').value; saveAllChanges(); }
+    function addCertificateItem() { const title = document.getElementById('cert-title').value.trim(); if (!title) return; dbState.about.certificates.push({ id: 'cert-' + Date.now(), title, issuer: document.getElementById('cert-issuer').value.trim() || 'Verified Institute', year: document.getElementById('cert-year').value.trim() || '2026', image: document.getElementById('cert-img').value.trim() || 'assets/img/clintwork/work1.png' }); ['cert-title', 'cert-issuer', 'cert-year', 'cert-img'].forEach(id => document.getElementById(id).value = ''); renderAdminPanels(); saveAllChanges(); }
+    function deleteCertItem(idx) { dbState.about.certificates.splice(idx, 1); renderAdminPanels(); saveAllChanges(); }
+    function updateProfileAndCV() { dbState.profile.name = document.getElementById('edit-prof-name').value; dbState.profile.email = document.getElementById('edit-prof-email').value; dbState.profile.phone = document.getElementById('edit-prof-phone').value; dbState.profile.socials.facebook = document.getElementById('soc-facebook').value; dbState.profile.socials.linkedin = document.getElementById('soc-linkedin').value; dbState.profile.socials.github = document.getElementById('soc-github').value; dbState.cv.summary = document.getElementById('edit-cv-summary').value; saveAllChanges(); }
+    function addResearchItem() { const title = document.getElementById('res-title').value.trim(); if (!title) return; dbState.research.unshift({ id: 'res-' + Date.now(), title, category: document.getElementById('res-cat').value.trim() || 'Mathematics', date: document.getElementById('res-date').value.trim() || '2026', abstract: document.getElementById('res-abstract').value.trim(), link: '#' }); ['res-title', 'res-cat', 'res-date', 'res-abstract'].forEach(id => document.getElementById(id).value = ''); renderAdminPanels(); saveAllChanges(); }
+    function deleteArrayItem(key, idx) { dbState[key].splice(idx, 1); renderAdminPanels(); saveAllChanges(); }
+    async function sendMessageReply(messageId, toEmail, toName) { const replyText = document.getElementById('reply-input-' + messageId).value.trim(); if (!replyText) return notify('Write a reply message first'); const res = await fetch('/api/admin/reply-message', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken }, body: JSON.stringify({ messageId, toEmail, toName, replyText }) }); notify((await res.json()).message || 'Reply sent!'); loadAdminDashboard(); }
+    async function saveAllChanges() { const res = await fetch('/api/admin/update', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken }, body: JSON.stringify(dbState) }); if ((await res.json()).success) notify('All changes saved & synced live!'); }
+    if (adminToken) loadAdminDashboard();
+  </script>
+</body>
+</html>
